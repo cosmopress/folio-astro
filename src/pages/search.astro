@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { byline, pathFor, published } from '../lib/editorial';
+const entries = await published();
+---
+<BaseLayout title="Search" noIndex>
+  <header class="intro" id="search">
+    <h1>Search</h1>
+    <form role="search" hidden>
+      <label for="query">Search by title, topic, contributor or phrase</label>
+      <input type="search" id="query" name="q" autocomplete="off" />
+      <output for="query" aria-live="polite"></output>
+    </form>
+    <noscript>All articles are listed below. Use Find in your browser to search the index.</noscript>
+  </header>
+  <ul class="rows" role="list" id="results">
+    {entries.map(entry => <li data-keywords={[entry.data.tags.join(' '), entry.data.description,
+      entry.collection === 'dispatches' ? entry.data.location : '', entry.body].join(' ')}>
+      <a href={pathFor(entry)}>
+        <span class="micro accent">{entry.data.category}</span>
+        <span class="row-title">{entry.data.title}</span>
+        <small>{byline(entry)} ↗</small>
+      </a>
+    </li>)}
+  </ul>
+</BaseLayout>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#query')!;
+  const form = input.form!;
+  const count = form.querySelector('output')!;
+  const normalize = (text: string) => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
+  const items = Array.from(document.querySelectorAll<HTMLElement>('#results li'), row => ({
+    row, text: normalize(row.innerText + ' ' + row.dataset.keywords),
+  }));
+
+  function filter() {
+    const terms = normalize(input.value.trim()).split(/\s+/);
+    let total = 0;
+    for (const { row, text } of items) {
+      row.hidden = !terms.every(term => text.includes(term));
+      if (!row.hidden) total++;
+    }
+    count.textContent = total === 0 ? 'No results. Try another word.' : total + (total === 1 ? ' result' : ' results');
+  }
+
+  input.value = new URLSearchParams(location.search).get('q') ?? '';
+  form.hidden = false;
+  filter();
+  input.addEventListener('input', filter);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const url = new URL(location.href);
+    url.searchParams.set('q', input.value.trim());
+    history.replaceState(null, '', url);
+    filter();
+  });
+</script>

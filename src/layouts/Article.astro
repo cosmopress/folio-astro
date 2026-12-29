@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from './BaseLayout.astro';
+import Byline from '../components/Byline.astro';
+import Rows from '../components/Rows.astro';
+import { info, pathFor, published, sectionPath, type Entry } from '../lib/editorial';
+import { siteConfig } from '../site.config';
+import { sitePath } from '../lib/paths';
+interface Props { entry: Entry }
+const { entry } = Astro.props;
+const { title, description, category, pubDate, tags, heroImage, heroImageAlt, heroImageCaption } = entry.data;
+const { reading } = siteConfig;
+const related = reading.showRelated ? (await published())
+  .filter(post => pathFor(post) !== pathFor(entry) && (post.data.category === category ||
+    post.data.tags.some(tag => tags.includes(tag)))).slice(0, 3) : [];
+---
+<BaseLayout {title} {description} type="article" image={heroImage?.src} imageAlt={heroImageAlt}>
+  <article class:list={['article', { drop: reading.dropCap }]}>
+    <header class="intro">
+      <a class="micro accent" href={sectionPath(category)}>{category}</a>
+      {entry.collection === 'dispatches' && entry.data.location && <span class="micro"> / {entry.data.location}</span>}
+      <h1>{title}</h1>
+      {description && <p>{description}</p>}
+      <div class="credits">
+        <Byline {entry} />
+        <time datetime={pubDate.toISOString()}>{info(entry)}</time>
+      </div>
+    </header>
+    {heroImage && <figure>
+      <Image src={heroImage} alt={heroImageAlt ?? ''} width={1220} sizes="(max-width: 84rem) 92vw, 76rem" priority />
+      {heroImageCaption && <figcaption>{heroImageCaption}</figcaption>}
+    </figure>}
+    <slot />
+    {reading.showTags && tags.length > 0 && <div class="tags">
+      {tags.map(tag => <a href={sitePath('/search/') + '?q=' + encodeURIComponent(tag)}>#{tag}</a>)}
+    </div>}
+  </article>
+  {related.length > 0 && <section class="chapter">
+    <h2>Further reading</h2>
+    <Rows entries={related} />
+  </section>}
+</BaseLayout>

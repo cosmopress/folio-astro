@@ -1,0 +1,8 @@
+---
+import { byline, profile, type Entry } from '../lib/editorial';
+interface Props { entry: Entry }
+const { entry } = Astro.props;
+const name = byline(entry);
+const href = profile(name);
+---
+{name && <span class="byline">By {href ? <a href={href}>{name}</a> : name}</span>}

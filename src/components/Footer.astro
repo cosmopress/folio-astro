@@ -1,0 +1,12 @@
+---
+import { footerLinks } from '../navigation';
+import { siteConfig } from '../site.config';
+import { sitePath } from '../lib/paths';
+---
+<footer class="wrap foot">
+  <a href={sitePath('/')} class="logo">{siteConfig.title}</a>
+  <nav aria-label="Footer">
+    {footerLinks.map(link => <a href={sitePath(link.href)}>{link.text}</a>)}
+  </nav>
+  <small>© {new Date().getUTCFullYear()} {siteConfig.author || siteConfig.title}</small>
+</footer>

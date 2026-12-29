@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import { pathFor, sectionPath, type Entry } from '../lib/editorial';
+import Byline from './Byline.astro';
+interface Props { entries: Entry[]; subsection?: boolean }
+const { entries, subsection } = Astro.props;
+const Heading = subsection ? 'h3' : 'h2';
+---
+<ul role="list" class="grid">
+  {entries.map(entry => (
+    <li>
+      <a class="pic" href={pathFor(entry)} aria-label={entry.data.title}>
+        {entry.data.heroImage
+          ? <Image src={entry.data.heroImage} alt={entry.data.heroImageAlt ?? ''} width={520} sizes="(max-width: 42rem) 92vw, (max-width: 60rem) 44vw, 30vw" />
+          : <span class="glyph" aria-hidden="true">✳</span>}
+      </a>
+      <a class="micro accent" href={sectionPath(entry.data.category)}>{entry.data.category}</a>
+      <Heading><a href={pathFor(entry)}>{entry.data.title}</a></Heading>
+      <Byline {entry} />
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,14 @@
+---
+import { pathFor, info, type Entry } from '../lib/editorial';
+interface Props { entries: Entry[] }
+const { entries } = Astro.props;
+---
+<ul class="rows" role="list">
+  {entries.map(entry => (
+    <li><a href={pathFor(entry)}>
+      <span class="micro accent">{entry.collection === 'dispatches' && entry.data.location || entry.data.category}</span>
+      <span class="row-title">{entry.data.title}</span>
+      <small>{info(entry)} ↗</small>
+    </a></li>
+  ))}
+</ul>

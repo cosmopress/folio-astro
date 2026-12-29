@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import contributors from '../../data/contributors.json';
+import { profile } from '../../lib/editorial';
+---
+<BaseLayout title="Contributors" description="Meet the people behind this issue.">
+  <header class="intro" id="contributors">
+    <h1>Contributors</h1>
+    <p>Meet the writers and editors behind this issue.</p>
+  </header>
+  {contributors.map(person => <section class="person">
+    <div>
+      <p class="micro accent">{person.role} · {person.location}</p>
+      <h2><a href={profile(person.name)}>{person.name} ↗</a></h2>
+    </div>
+    <p>{person.bio}</p>
+  </section>)}
+</BaseLayout>

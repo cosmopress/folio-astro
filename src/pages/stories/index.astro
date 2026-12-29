@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Grid from '../../components/Grid.astro';
+import { pinnedFirst, published } from '../../lib/editorial';
+const entries = pinnedFirst((await published()).filter(post => post.collection === 'stories'));
+---
+<BaseLayout title="Stories" description="Essays on buildings, objects and the people who live with them.">
+  <header class="intro" id="stories">
+    <h1>Stories</h1>
+    <p>Essays, interviews and photographic studies.</p>
+  </header>
+  <Grid {entries} />
+  {!entries.length && <p>More to come in our next issue.</p>}
+</BaseLayout>

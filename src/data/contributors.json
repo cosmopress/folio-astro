@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Alma Reyes",
+    "role": "Architecture editor",
+    "location": "Mexico City",
+    "bio": "Alma writes about the spaces between buildings. She keeps a sketchbook of the courtyards she visits and a second one just for staircases."
+  },
+  {
+    "name": "Mara Bell",
+    "role": "Design writer",
+    "location": "Montréal",
+    "bio": "Mara follows objects from the workshops where they are made to the rooms they end up in. She trained as a cabinetmaker."
+  },
+  {
+    "name": "Leo Park",
+    "role": "Travel correspondent",
+    "location": "Trieste",
+    "bio": "Leo travels by train whenever he can. His notebooks are full of station clocks, public swimming spots and sketches made from the window."
+  },
+  {
+    "name": "Inès Roy",
+    "role": "Arts editor",
+    "location": "Lyon",
+    "bio": "Inès edits our culture pages and spends one day a week at a cooperative print shop, mostly mixing ink."
+  }
+]

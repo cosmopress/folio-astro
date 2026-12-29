@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Grid from '../../components/Grid.astro';
+import contributors from '../../data/contributors.json';
+import { authorSlug, byline, profile, published } from '../../lib/editorial';
+export async function getStaticPaths() {
+  const all = await published();
+  return contributors.filter(person => profile(person.name)).map(person => ({
+    params: { name: authorSlug(person.name) },
+    props: { person, entries: all.filter(entry => profile(byline(entry)) === profile(person.name)) },
+  }));
+}
+const { person, entries } = Astro.props;
+---
+<BaseLayout title={person.name} description={person.bio}>
+  <header class="intro">
+    <p class="micro accent">{person.role} · {person.location}</p>
+    <h1>{person.name}</h1>
+    <p>{person.bio}</p>
+  </header>
+  <Grid {entries} />
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import Grid from '../../components/Grid.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { categories, published, pinnedFirst } from '../../lib/editorial';
+export async function getStaticPaths() {
+  const posts = await published();
+  return categories.map(category => ({
+    params: { category: category.toLowerCase() },
+    props: { category, entries: pinnedFirst(posts.filter(post => post.data.category === category)) },
+  }));
+}
+const { category, entries } = Astro.props;
+---
+<BaseLayout title={category}>
+  <header class="intro"><p class="micro accent">Section</p><h1>{category}</h1></header>
+  <Grid {entries} />
+  {!entries.length && <p>New work coming soon.</p>}
+</BaseLayout>

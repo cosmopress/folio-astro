@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import press from '../assets/press.webp';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sitePath } from '../lib/paths';
+import books from '../data/reading-list.json';
+const photoSizes = '(max-width: 48rem) 92vw, 50vw';
+---
+<BaseLayout title="About" description="An independent magazine about the places we make and the things we keep." image={press.src}>
+  <section class="split" id="about">
+    <div>
+      <p class="micro accent">About the magazine</p>
+      <h1>Look again.</h1>
+      <p>We publish essays and field notes on the places we make and the things we keep. Our writers draw floor plans, ride the slow train and spend whole afternoons in other people’s workshops.</p>
+      <p>Each issue begins with one question. We follow it through architecture, interiors, travel and culture until the next question comes along.</p>
+      <a class="read" href={sitePath('/contributors/')}>Meet our contributors →</a>
+    </div>
+    <Image src={press} alt="A printer lifting a fresh blue and red impression from the screen." width={740} sizes={photoSizes} priority />
+  </section>
+  <section class="chapter" id="reading-list">
+    <h2>On our reading table</h2>
+    {books.map(book => <div class="person">
+      <div><p class="micro accent">{book.author}</p><h3>{book.title}</h3></div>
+      <p>{book.note}</p>
+    </div>)}
+  </section>
+</BaseLayout>

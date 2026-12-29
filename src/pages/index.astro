@@ -1,0 +1,34 @@
+---
+import Cover from '../components/Cover.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Grid from '../components/Grid.astro';
+import Rows from '../components/Rows.astro';
+import { siteConfig } from '../site.config';
+import { sitePath } from '../lib/paths';
+import { pinnedFirst, published } from '../lib/editorial';
+
+const all = await published();
+const features = pinnedFirst(all.filter(post => post.collection === 'stories'));
+const lead = features.find(post => post.collection === 'stories' && post.data.featured) ?? features[0];
+const stories = features.filter(post => post !== lead).slice(0, Math.max(0, siteConfig.home.stories));
+const dispatches = pinnedFirst(all.filter(post => post.collection === 'dispatches')).slice(0, Math.max(0, siteConfig.home.dispatches));
+---
+<BaseLayout image={lead?.data.heroImage?.src} imageAlt={lead?.data.heroImageAlt}>
+  <h1 class="sr-only">{siteConfig.title} — {siteConfig.issue.theme}</h1>
+  <Cover id="cover" entry={lead} buttonText="Read the story ↗" />
+  <section class="chapter" id="selection" hidden={!stories.length}>
+    <div class="heading"><h2>In this issue</h2><a href={sitePath('/stories/')}>All stories →</a></div>
+    <Grid entries={stories} subsection />
+  </section>
+  <section class="letter" id="editors-letter" hidden={!siteConfig.home.showEditorsLetter}>
+    <div><h2 class="micro">From the editor</h2><span>{siteConfig.issue.theme}</span></div>
+    <div>
+      <p>What makes a place stay with us? For our first issue, we asked four writers to take us back to a room, a street or a stretch of water they could draw from memory.</p>
+      <a class="read" href={sitePath('/contributors/')}>Meet the contributors →</a>
+    </div>
+  </section>
+  <section class="chapter" id="dispatches" hidden={!dispatches.length}>
+    <div class="heading"><h2>Dispatches</h2><a href={sitePath('/dispatches/')}>All dispatches →</a></div>
+    <Rows entries={dispatches} />
+  </section>
+</BaseLayout>

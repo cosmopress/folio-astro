@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import Byline from './Byline.astro';
+import { info, pathFor, sectionPath, type Entry } from '../lib/editorial';
+
+interface Props { entry?: Entry; id: string; buttonText: string }
+const { entry: lead, id, buttonText } = Astro.props;
+const sizes = '(max-width: 48rem) 92vw, (max-width: 85rem) 57vw, 775px';
+---
+{lead && (
+  <section class:list={['lead', { plain: !lead.data.heroImage }]} {id}>
+    {lead.data.heroImage && <a class="pic" href={pathFor(lead)} aria-label={lead.data.title}>
+      <Image src={lead.data.heroImage} alt={lead.data.heroImageAlt ?? ''} width={900} sizes={sizes} priority />
+    </a>}
+    <div class="lead-copy">
+      <a href={sectionPath(lead.data.category)} class="micro accent">{lead.data.category}</a>
+      <h2><a href={pathFor(lead)}>{lead.data.title}</a></h2>
+      {lead.data.description && <p>{lead.data.description}</p>}
+      <div class="credits"><Byline entry={lead} /><span>{info(lead)}</span></div>
+      <a class="read" href={pathFor(lead)}>{buttonText}</a>
+    </div>
+  </section>
+)}

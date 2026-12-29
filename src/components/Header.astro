@@ -1,0 +1,37 @@
+---
+import { headerLinks } from '../navigation';
+import { siteConfig } from '../site.config';
+import { sitePath } from '../lib/paths';
+
+interface Link { text: string; href?: string; children?: Link[] }
+const links: Link[] = headerLinks;
+const current = Astro.url.pathname;
+const { title, issue } = siteConfig;
+---
+<header class="masthead wrap">
+  <div class="plate">
+    <div class="edition micro"><span class="star" aria-hidden="true">✳</span>{issue.edition}</div>
+    <a class="logo" href={sitePath('/')}>{title}</a>
+    <span class="season micro">{issue.season}</span>
+  </div>
+  <nav aria-label="Main">
+    <ul role="list">
+      {links.map(link => <li>
+        {link.children?.length ? (
+          <details class="submenu">
+            <summary>{link.text}</summary>
+            <ul role="list">
+              {link.href && <li><a href={sitePath(link.href)}>{link.text}</a></li>}
+              {link.children.map(child => child.href && <li><a href={sitePath(child.href)}>{child.text}</a></li>)}
+            </ul>
+          </details>
+        ) : link.href && <a href={sitePath(link.href)} aria-current={current === sitePath(link.href) ? 'page' : undefined}>{link.text}</a>}
+      </li>)}
+    </ul>
+    <a href={sitePath('/search/')} aria-label="Search" class="search-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+      </svg>
+    </a>
+  </nav>
+</header>

@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Pitches from '../components/Pitches.astro';
+import { siteConfig } from '../site.config';
+
+const guidelines = [
+  { heading: 'The idea', text: 'Start with a scene you’ve seen or a conversation you want to have. Tell us what keeps drawing you back to it.' },
+  { heading: 'The approach', text: 'Name the people and places you have access to. For photo essays, include a link to a small selection of images.' },
+  { heading: 'The details', text: 'Include a little about yourself, your availability and two examples of previous work. We welcome first-time contributors.' },
+];
+---
+<BaseLayout title="Contact" description="Send a letter, suggest a correction or pitch a story.">
+  <header class="intro" id="contact">
+    <h1>Write to us.</h1>
+    <p>We read every letter. For story ideas, corrections and questions about the magazine, reach the editors at</p>
+    <a class="email" href={'mailto:' + siteConfig.email}>{siteConfig.email} ↗</a>
+  </header>
+  <Pitches id="pitches" title="Pitch a story" items={guidelines} />
+</BaseLayout>
